@@ -4,7 +4,7 @@
 #
 # raidr_app's other @sudobility deps are published, so a normal `bun install`
 # resolves them. Only @sudobility/raidr_ui is local (the shared presentational UI
-# extracted from this app and consumed by both raidr_app and raidr_mcp_app). It
+# extracted from this app and consumed by both raidr_app and raidr_utcp_app). It
 # is not published yet, so this script:
 #   (1) temporarily strips @sudobility/raidr_ui from package.json,
 #   (2) runs `bun install` to fetch everything else,
