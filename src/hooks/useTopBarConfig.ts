@@ -7,7 +7,12 @@ import type {
   TopBarConfig,
 } from '@sudobility/building_blocks';
 import { useCurrentEntityOptional } from '@sudobility/entity_client';
-import { CubeIcon, DocumentTextIcon, GlobeAltIcon } from '@heroicons/react/24/outline';
+import {
+  CubeIcon,
+  DocumentTextIcon,
+  GlobeAltIcon,
+  MagnifyingGlassIcon,
+} from '@heroicons/react/24/outline';
 import { AuthAction } from '@/components/auth/AuthAction';
 import { useAuth } from '@/context/AuthContext';
 import { LinkWrapper } from '@/components/layout/LinkWrapper';
@@ -28,6 +33,7 @@ export function useTopBarConfig(): TopBarConfig {
 
   const menuItems: MenuItemConfig[] = useMemo(
     () => [
+      { id: 'route', label: t('nav.route', 'Find tools'), icon: MagnifyingGlassIcon, href: '/route' },
       { id: 'domains', label: t('nav.domains', 'Domains'), icon: GlobeAltIcon, href: '/domains' },
       { id: 'mcps', label: t('nav.mcps', 'MCP servers'), icon: CubeIcon, href: '/mcps' },
       { id: 'skills', label: t('nav.skills', 'Skills'), icon: DocumentTextIcon, href: '/skills' },

@@ -12,6 +12,7 @@ export const links = {
   domains: () => '/domains',
   api: (apiHost: string) => `/api?domain=${encodeURIComponent(apiHost)}`,
   endpoint: (ref: string) => `/endpoint?endpoint=${encodeURIComponent(ref)}`,
+  route: () => '/route',
   mcps: () => '/mcps',
   mcp: (apiHost: string) => `/mcps?domain=${encodeURIComponent(apiHost)}`,
   skills: () => '/skills',

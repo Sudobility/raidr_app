@@ -28,6 +28,7 @@ import { links, skillSlugFor } from './config/links';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
 const McpListPage = lazy(() => import('./pages/McpListPage'));
+const RoutePage = lazy(() => import('./pages/RoutePage'));
 const McpDetailPage = lazy(() => import('./pages/McpDetailPage'));
 const SkillListPage = lazy(() => import('./pages/SkillListPage'));
 const SkillDetailPage = lazy(() => import('./pages/SkillDetailPage'));
@@ -132,6 +133,7 @@ function AppRoutes() {
                 <Route path="domains" element={<DomainsPage />} />
                 <Route path="api" element={<ApiPage />} />
                 <Route path="endpoint" element={<EndpointPage />} />
+                <Route path="route" element={<RoutePage />} />
                 <Route path="mcps" element={<McpsRoute />} />
                 <Route path="mcps/:apiHost" element={<LegacyMcpRedirect />} />
                 <Route path="skills" element={<SkillsRoute />} />
