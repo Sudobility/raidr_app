@@ -33,7 +33,12 @@ export function useTopBarConfig(): TopBarConfig {
 
   const menuItems: MenuItemConfig[] = useMemo(
     () => [
-      { id: 'route', label: t('nav.route', 'Find tools'), icon: MagnifyingGlassIcon, href: '/route' },
+      {
+        id: 'route',
+        label: t('nav.route', 'Find tools'),
+        icon: MagnifyingGlassIcon,
+        href: '/route',
+      },
       { id: 'domains', label: t('nav.domains', 'Domains'), icon: GlobeAltIcon, href: '/domains' },
       { id: 'mcps', label: t('nav.mcps', 'MCP servers'), icon: CubeIcon, href: '/mcps' },
       { id: 'skills', label: t('nav.skills', 'Skills'), icon: DocumentTextIcon, href: '/skills' },

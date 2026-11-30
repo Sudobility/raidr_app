@@ -102,22 +102,14 @@ function ServerCard({
         </Text>
       ) : null}
       {!server.auth.satisfied && server.auth.domain ? (
-        <button
-          type="button"
-          onClick={onSignIn}
-          className="mt-3 rounded border px-3 py-1 text-sm"
-        >
+        <button type="button" onClick={onSignIn} className="mt-3 rounded border px-3 py-1 text-sm">
           {signInLabel} · {server.auth.domain}
         </button>
       ) : null}
       <ul className="mt-3 space-y-1">
         {server.tools.map(tool => (
           <li key={tool.toolName} className="flex items-center gap-2 text-sm">
-            <Badge
-              variant={tool.reason === 'ranked' ? 'info' : 'default'}
-              size="sm"
-              pill
-            >
+            <Badge variant={tool.reason === 'ranked' ? 'info' : 'default'} size="sm" pill>
               {tool.reason === 'ranked' ? rankedLabel : dependencyLabel}
             </Badge>
             <code className="font-mono text-xs">{tool.toolName}</code>
