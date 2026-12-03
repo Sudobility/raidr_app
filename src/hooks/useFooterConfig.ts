@@ -14,7 +14,7 @@ export function useFooterConfig(): FooterConfig {
     companyUrl: '/',
     rightsText: t('footer.rightsText', 'All rights reserved'),
     links: [
-      { label: t('nav.mcps', 'MCP servers'), href: '/mcps' },
+      { label: t('nav.manifests', 'API manifests'), href: '/manifests' },
       { label: t('nav.skills', 'Skills'), href: '/skills' },
       { label: t('nav.domains', 'Domains'), href: '/domains' },
       { label: t('nav.sites', 'Sites'), href: '/sites' },

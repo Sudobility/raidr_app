@@ -20,7 +20,7 @@ import {
 } from '@sudobility/raidr_ui';
 import { links } from '@/config/links';
 
-/** `/:lang/api?domain={apiHost}`: one API domain's endpoints, with links to its MCP server and skill. */
+/** `/:lang/api?domain={apiHost}`: one API domain's endpoints, with links to its API manifest and skill. */
 export default function ApiPage() {
   const { t } = useTranslation();
   const [params] = useSearchParams();
@@ -69,9 +69,9 @@ export default function ApiPage() {
           ) : null}
         </div>
         <div className="flex flex-wrap gap-2">
-          {inspector.hasMcp ? (
-            <LocalizedLink to={links.mcp(apiHost)}>
-              <Button variant="outline">{t('api.mcpLink', 'MCP')}</Button>
+          {inspector.hasManifest ? (
+            <LocalizedLink to={links.manifest(apiHost)}>
+              <Button variant="outline">{t('api.manifestLink', 'Manifest')}</Button>
             </LocalizedLink>
           ) : null}
           {inspector.skillSlug ? (

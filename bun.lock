@@ -14,10 +14,10 @@
         "@sudobility/di_web": "^0.1.293",
         "@sudobility/entity_client": "^0.0.63",
         "@sudobility/entity_pages": "^0.0.233",
-        "@sudobility/raidr_client": "^0.1.30",
-        "@sudobility/raidr_lib": "^0.1.42",
-        "@sudobility/raidr_types": "^0.1.30",
-        "@sudobility/raidr_ui": "^0.0.7",
+        "@sudobility/raidr_client": "^0.1.31",
+        "@sudobility/raidr_lib": "^0.1.43",
+        "@sudobility/raidr_types": "^0.1.31",
+        "@sudobility/raidr_ui": "^0.0.8",
         "@sudobility/seo_lib": "^0.0.53",
         "@sudobility/types": "^1.11.2",
         "@tanstack/react-query": "~5.104.5",
@@ -518,13 +518,13 @@
 
     "@sudobility/navigation": ["@sudobility/navigation@0.0.1", "https://npm.pkg.github.com/download/@sudobility/navigation/0.0.1/96499b5c4b08d7aefa04c5e5c7a9c5575ce677a7", { "peerDependencies": { "zustand": ">=5.0.0" } }, "sha512-/t05Ej1ih/d8gDh7CeZov+gM+JjvrdF5Vsme9F7bJPvMbs2agoE/A/JCI5x6w7/nVQ1igbbAdkP23ccH6Q2goA=="],
 
-    "@sudobility/raidr_client": ["@sudobility/raidr_client@0.1.30", "https://npm.pkg.github.com/download/@sudobility/raidr_client/0.1.30/c9fc424c87df9e3ef52550560fc04dab49a8cd43", { "dependencies": { "@sudobility/raidr_types": "^0.1.30" }, "peerDependencies": { "@sudobility/di": "^1.5.91", "@sudobility/types": "^1.11.2", "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0" } }, "sha512-/3l3thNHI6sClLZ5i/HE9M8eoYpCHbBFa4ZnXabeEv272Ng902mlhlcY0gS56igxzxoaQgVowIQXtPpwGdsEUw=="],
+    "@sudobility/raidr_client": ["@sudobility/raidr_client@0.1.31", "https://npm.pkg.github.com/download/@sudobility/raidr_client/0.1.31/06bfb5eb230056893cfae61c08f6bd4f2c2f6107", { "dependencies": { "@sudobility/raidr_types": "^0.1.31" }, "peerDependencies": { "@sudobility/di": "^1.5.91", "@sudobility/types": "^1.11.2", "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0" } }, "sha512-SpcODxFs8oLuzW/oT8z55yupWxZQ7H6Fwlejc8/j+HB1CWs/vnF/wSIUYj63tguVQumK1e9vrcd/7z3Wey2Y7Q=="],
 
-    "@sudobility/raidr_lib": ["@sudobility/raidr_lib@0.1.42", "https://npm.pkg.github.com/download/@sudobility/raidr_lib/0.1.42/c1a166b4d40303b16f5f4910747d0e66ba5f3061", { "dependencies": { "@dagrejs/dagre": "~3.1.1" }, "peerDependencies": { "@sudobility/di": "^1.5.91", "@sudobility/raidr_client": "^0.1.30", "@sudobility/raidr_types": "^0.1.30", "@sudobility/types": "^1.11.2", "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0", "zustand": ">=5.0.0" } }, "sha512-ZvHU7U9XjH6l3Sp/mR3+/SAwWdJB6nbO3jVwzHUhnwPhsOjxGjebpqRCYiPaTaFg7qOdtzzMSOuHjQ4M4qLbcA=="],
+    "@sudobility/raidr_lib": ["@sudobility/raidr_lib@0.1.43", "https://npm.pkg.github.com/download/@sudobility/raidr_lib/0.1.43/b74fcc9e8fd9aaa7dd343d31a92ca62cced68c6c", { "dependencies": { "@dagrejs/dagre": "~3.1.1" }, "peerDependencies": { "@sudobility/di": "^1.5.91", "@sudobility/raidr_client": "^0.1.31", "@sudobility/raidr_types": "^0.1.31", "@sudobility/types": "^1.11.2", "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0", "zustand": ">=5.0.0" } }, "sha512-pI/N3lg8VjPItT+49yVpUT89FE4owi9RzLwOz9vNCPq/paiZe7PL/Vo0L1XODKj1X1KD6sntVXH6FHj4dtn0oQ=="],
 
-    "@sudobility/raidr_types": ["@sudobility/raidr_types@0.1.30", "https://npm.pkg.github.com/download/@sudobility/raidr_types/0.1.30/a252e97af69c9722f6f1ecdd5937c651317bd16f", { "peerDependencies": { "@sudobility/types": "^1.11.2", "zod": "^4.0.0" } }, "sha512-jbHo3kMA3SI53/1owYCqd/uR1m6Om4Pz5vfEmJ/AzuU7fmrdotHLATCTnmZbBS/G5mcw0kqEC8CaZpQ7lVq3Zg=="],
+    "@sudobility/raidr_types": ["@sudobility/raidr_types@0.1.31", "https://npm.pkg.github.com/download/@sudobility/raidr_types/0.1.31/43acd8db26f3e1b9fd45c545a6c4e73375236a61", { "peerDependencies": { "@sudobility/types": "^1.11.2", "zod": "^4.0.0" } }, "sha512-dsk6Qwk0FSCD2rUYtRcGuNVAZ7LmTpGlXom55bXAbzduM57YTdHKotebp1evcaui59665BJj/eF8ujKFDnfzOg=="],
 
-    "@sudobility/raidr_ui": ["@sudobility/raidr_ui@0.0.7", "https://npm.pkg.github.com/download/@sudobility/raidr_ui/0.0.7/7239de31da638d9064e1bf2e72f58f13beb72fe2", { "peerDependencies": { "@sudobility/components": "^5.3.78", "@sudobility/design": "^1.1.72", "@sudobility/raidr_lib": "^0.1.42", "@sudobility/raidr_types": "^0.1.30", "@sudobility/types": "^1.11.2", "@xyflow/react": ">=12.0.0", "react": ">=18.0.0", "react-dom": ">=18.0.0", "react-i18next": ">=15.0.0", "react-markdown": ">=9.0.0", "remark-gfm": ">=4.0.0" } }, "sha512-qILKXAI3sQFBWzibWDeRK/dHpntKK7jHNKTzzzTN6pfIxBJf3aT/l0vbqMi91ly63ZD1K0VWi1sbMLpymt6tPA=="],
+    "@sudobility/raidr_ui": ["@sudobility/raidr_ui@0.0.8", "https://npm.pkg.github.com/download/@sudobility/raidr_ui/0.0.8/9bbc272033568a301284e02644c9a1588729e263", { "peerDependencies": { "@sudobility/components": "^5.3.78", "@sudobility/design": "^1.1.72", "@sudobility/raidr_lib": "^0.1.43", "@sudobility/raidr_types": "^0.1.31", "@sudobility/types": "^1.11.2", "@xyflow/react": ">=12.0.0", "react": ">=18.0.0", "react-dom": ">=18.0.0", "react-i18next": ">=15.0.0", "react-markdown": ">=9.0.0", "remark-gfm": ">=4.0.0" } }, "sha512-USu94RWR+EnaVMkEtTAPglFl73Kx6jlyvRFTa+9bkeaXTVAExZ8i0Wx67f+tdg7UHG7cLr6NIofw+PoXDgoA5w=="],
 
     "@sudobility/seo_lib": ["@sudobility/seo_lib@0.0.53", "https://npm.pkg.github.com/download/@sudobility/seo_lib/0.0.53/6999c5a7a032f1f6418493ee260348df8bc809b5", { "peerDependencies": { "i18next": ">=23.0.0", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0", "react-helmet-async": ">=2.0.0", "react-i18next": ">=14.0.0", "react-router-dom": ">=6.0.0" } }, "sha512-XmZNallu40DybfyW7RgbXrZxIpnBAIlRVekYX18/NYRaxOKFU3n4j/1PMGQv4FplrlD8PPalKDZY55tp1owsoQ=="],
 

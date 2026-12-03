@@ -13,11 +13,11 @@ import {
 import { useApi } from '@sudobility/building_blocks/firebase';
 import { links } from '@/config/links';
 
-/** `/:lang/skills?skill={slug}`: SKILL.md rendered, with the install command and links to its API and MCP. */
+/** `/:lang/skills?skill={slug}`: SKILL.md rendered, with the install command and links to its API and manifest. */
 export default function SkillDetailPage({ slug }: { slug: string }) {
   const { t } = useTranslation();
   const api = useApi();
-  const { skill, install, hasMcp, apiHost, isLoading, notFound, error } = useSkillBySlug({
+  const { skill, install, hasManifest, apiHost, isLoading, notFound, error } = useSkillBySlug({
     ...api,
     slug,
   });
@@ -54,9 +54,9 @@ export default function SkillDetailPage({ slug }: { slug: string }) {
             <LocalizedLink to={links.api(apiHost)}>
               <Button variant="outline">{t('skill.apiLink', 'API')}</Button>
             </LocalizedLink>
-            {hasMcp ? (
-              <LocalizedLink to={links.mcp(apiHost)}>
-                <Button variant="outline">{t('skill.mcpLink', 'MCP')}</Button>
+            {hasManifest ? (
+              <LocalizedLink to={links.manifest(apiHost)}>
+                <Button variant="outline">{t('skill.manifestLink', 'Manifest')}</Button>
               </LocalizedLink>
             ) : null}
           </div>

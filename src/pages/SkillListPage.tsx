@@ -27,7 +27,7 @@ export default function SkillListPage() {
       <Text color="muted" className="mb-6">
         {t(
           'skills.subtitle',
-          'One SKILL.md per API host: what it does, how to log in and grab a token, and how to connect the MCP server.'
+          'One SKILL.md per API host: what it does, how to log in and grab a token, and how to connect the API manifest.'
         )}
       </Text>
       <SearchBar

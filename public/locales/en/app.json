@@ -3,7 +3,7 @@
     "name": "raidr"
   },
   "nav": {
-    "mcps": "MCP servers",
+    "manifests": "API manifests",
     "skills": "Skills",
     "sites": "Sites",
     "domains": "Domains"
@@ -17,26 +17,26 @@
     "next": "Next"
   },
   "home": {
-    "title": "MCP servers for any website",
-    "subtitle": "raidr crawls a site, reads the JavaScript it ships, and turns the APIs it calls into a hosted MCP server plus an agent skill that explains how to get a token. Bring your own login; the tools do the rest.",
-    "browseMcps": "Browse MCP servers",
+    "title": "API manifests for any website",
+    "subtitle": "raidr crawls a site, reads the JavaScript it ships, and turns the APIs it calls into a hosted API manifest plus an agent skill that explains how to get a token. Bring your own login; the tools do the rest.",
+    "browseManifests": "Browse API manifests",
     "browseSkills": "Browse skills",
     "howTitle": "How a connection works",
     "how1": "Pick an API host. Its page lists every tool and the request each one makes.",
     "how2": "Open the matching skill to see exactly where to copy your token from after logging in to the site.",
-    "how3": "Add the endpoint to your MCP client with the token in the X-Raidr-Token header.",
+    "how3": "Add the endpoint to your UTCP client with the token in the X-Raidr-Token header.",
     "example": "Example"
   },
-  "mcps": {
-    "title": "MCP servers",
-    "subtitle": "One hosted MCP server per API host, generated from observed traffic.",
+  "manifests": {
+    "title": "API manifests",
+    "subtitle": "One hosted API manifest per API host, generated from observed traffic.",
     "search": "Search by host or title",
-    "empty": "No MCP servers yet",
+    "empty": "No API manifests yet",
     "emptyHint": "Publish one with raidr-crawler.",
     "toolCount": "{{count}} tools"
   },
-  "mcp": {
-    "notFound": "No MCP published for {{host}}",
+  "manifest": {
+    "notFound": "No API manifest published for {{host}}",
     "auth": "auth: {{style}}",
     "skillTitle": "A skill explains how to get a token for this API",
     "openSkill": "Open the skill",
@@ -55,8 +55,8 @@
     "skillLink": "Skill"
   },
   "connect": {
-    "intro": "Add the hosted endpoint to your MCP client with two headers: your raidr API key, and your own token for the site. raidr forwards the site token to the upstream API on every call and never stores either.",
-    "endpoint": "MCP endpoint",
+    "intro": "Add the hosted endpoint to your UTCP client with two headers: your raidr API key, and your own token for the site. raidr forwards the site token to the upstream API on every call and never stores either.",
+    "endpoint": "UTCP endpoint",
     "tokenLabel": "Your site token",
     "tokenPlaceholder": "From the skill instructions",
     "noAuth": "This API needs no site token.",
@@ -66,19 +66,19 @@
   },
   "skills": {
     "title": "Skills",
-    "subtitle": "One SKILL.md per API host: what it does, how to log in and grab a token, and how to connect the MCP server.",
+    "subtitle": "One SKILL.md per API host: what it does, how to log in and grab a token, and how to connect the API manifest.",
     "search": "Search skills",
     "empty": "No skills yet"
   },
   "skill": {
     "notFound": "No skill published for {{host}}",
     "download": "Download SKILL.md",
-    "openMcp": "Open the MCP server",
+    "openManifest": "Open the API manifest",
     "installTitle": "Install",
     "contentTitle": "SKILL.md",
     "installOne": "Run this once, then start a new Claude Code session. The first time the skill runs it asks for your raidr API key and saves it to ~/.raidr/config.json.",
     "apiLink": "API",
-    "mcpLink": "MCP"
+    "manifestLink": "Manifest"
   },
   "sites": {
     "title": "Sites",
@@ -116,13 +116,13 @@
     "invitations": "Invitations",
     "organization": "Organization",
     "loadFailed": "Could not load your organizations",
-    "apiKeysIntro": "Use an API key to connect MCP clients to raidr, or paste it when a raidr skill asks for it. Keys belong to the organization, not to you, and are shown only once.",
+    "apiKeysIntro": "Use an API key to connect UTCP clients to raidr, or paste it when a raidr skill asks for it. Keys belong to the organization, not to you, and are shown only once.",
     "signInTitle": "Sign in to open your dashboard",
     "signInDescription": "Your organizations, members, invitations and API keys are here once you are signed in. It is free to sign up."
   },
   "signInPrompt": {
-    "title": "Sign in to see the full MCP server",
-    "description": "The tools, request mappings and connection setup are available to signed-in users. Sign in, create an API key for your organization, and connect any MCP client.",
+    "title": "Sign in to see the full API manifest",
+    "description": "The tools, request mappings and connection setup are available to signed-in users. Sign in, create an API key for your organization, and connect any UTCP client.",
     "action": "Sign in",
     "lang": "Free to sign up."
   },
@@ -179,7 +179,7 @@
       "extLink": "Get the raidr extension"
     },
     "kicker": "API domain",
-    "mcpLink": "MCP",
+    "manifestLink": "Manifest",
     "skillLink": "Skill",
     "notFound": "No endpoint documentation for {{host}} yet",
     "signInTitle": "Sign in to browse and try the endpoints",

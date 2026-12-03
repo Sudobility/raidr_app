@@ -10,7 +10,7 @@ export const CONSTANTS = {
   COMPANY_NAME: import.meta.env.VITE_COMPANY_NAME || 'Sudobility',
   APP_VERSION: packageJson.version,
   SUPPORT_EMAIL: import.meta.env.VITE_SUPPORT_EMAIL || 'support@raidr.app',
-  /** raidr_api base; also the host of every MCP endpoint. */
+  /** raidr_api base; also the host of every UTCP endpoint. */
   API_URL: (import.meta.env.VITE_API_URL || 'https://api.raidr.app').replace(/\/+$/, ''),
   /** Where the playground sends people to install the raidr browser extension. */
   EXTENSION_URL:

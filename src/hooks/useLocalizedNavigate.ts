@@ -4,7 +4,7 @@ import { isLanguageSupported, type SupportedLanguage } from '@/i18n';
 /**
  * `@sudobility/components`' localized navigate, bound to this app's
  * languages and `language` storage key and narrowed to SupportedLanguage.
- * `navigate('/mcps')` goes to `/<current lang>/mcps`.
+ * `navigate('/manifests')` goes to `/<current lang>/manifests`.
  */
 export function useLocalizedNavigate() {
   const result = useSharedLocalizedNavigate({

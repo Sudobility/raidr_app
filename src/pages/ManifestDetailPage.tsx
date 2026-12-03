@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Badge, Button, Heading, Text } from '@sudobility/components';
-import { useMcp, useSiteCatalog } from '@sudobility/raidr_lib';
+import { useManifest, useSiteCatalog } from '@sudobility/raidr_lib';
 import { useCurrentEntityOptional } from '@sudobility/entity_client';
 import { LocalizedLink } from '@/components/layout/LocalizedLink';
 import { useLocalizedNavigate } from '@/hooks/useLocalizedNavigate';
@@ -20,11 +20,11 @@ import { useAuth } from '@/context/AuthContext';
 import { links } from '@/config/links';
 
 /**
- * `/:lang/mcps?domain={apiHost}`. Everyone sees the public summary; signed-in users
+ * `/:lang/manifests?domain={apiHost}`. Everyone sees the public summary; signed-in users
  * also get the tools and connection setup, everyone else a sign-in prompt.
- * The typed API key and site token only rebuild the snippets via useMcp.
+ * The typed API key and site token only rebuild the snippets via useManifest.
  */
-export default function McpDetailPage({ apiHost }: { apiHost: string }) {
+export default function ManifestDetailPage({ apiHost }: { apiHost: string }) {
   const { t } = useTranslation();
   const { networkClient, baseUrl } = useApi();
   const { navigate } = useLocalizedNavigate();
@@ -35,7 +35,7 @@ export default function McpDetailPage({ apiHost }: { apiHost: string }) {
   const [apiKey, setApiKey] = useState('');
   const [siteToken, setSiteToken] = useState('');
   const { summary, manifest, tools, skill, connect, requiresSignIn, isLoading, notFound, error } =
-    useMcp({
+    useManifest({
       networkClient,
       baseUrl,
       apiHost,
@@ -49,7 +49,9 @@ export default function McpDetailPage({ apiHost }: { apiHost: string }) {
   if (error) return <ErrorState error={error} />;
   if (notFound || !summary) {
     return (
-      <EmptyState title={t('mcp.notFound', 'No MCP published for {{host}}', { host: apiHost })} />
+      <EmptyState
+        title={t('manifest.notFound', 'No API manifest published for {{host}}', { host: apiHost })}
+      />
     );
   }
 
@@ -71,23 +73,23 @@ export default function McpDetailPage({ apiHost }: { apiHost: string }) {
           <div className="flex flex-wrap gap-2 items-center">
             <LocalizedLink to={links.api(apiHost)}>
               <Button size="sm" variant="outline">
-                {t('mcp.apiLink', 'API')}
+                {t('manifest.apiLink', 'API')}
               </Button>
             </LocalizedLink>
             {skill ? (
               <LocalizedLink to={links.skill(skill.name)}>
                 <Button size="sm" variant="outline">
-                  {t('mcp.skillLink', 'Skill')}
+                  {t('manifest.skillLink', 'Skill')}
                 </Button>
               </LocalizedLink>
             ) : null}
             {manifest ? (
               <Badge variant="default" pill>
-                {t('mcp.auth', 'auth: {{style}}', { style: manifest.auth.style })}
+                {t('manifest.auth', 'auth: {{style}}', { style: manifest.auth.style })}
               </Badge>
             ) : null}
             <Badge variant="info" pill>
-              {t('mcps.toolCount', '{{count}} tools', { count: summary.tool_count })}
+              {t('manifests.toolCount', '{{count}} tools', { count: summary.tool_count })}
             </Badge>
             {summary.version ? (
               <Badge variant="default" pill>
@@ -100,11 +102,11 @@ export default function McpDetailPage({ apiHost }: { apiHost: string }) {
           <Alert
             variant="info"
             className="mt-6"
-            title={t('mcp.skillTitle', 'A skill explains how to get a token for this API')}
+            title={t('manifest.skillTitle', 'A skill explains how to get a token for this API')}
           >
             <LocalizedLink to={links.skill(skill.name)}>
               <Button size="sm" variant="outline">
-                {t('mcp.openSkill', 'Open the skill')}
+                {t('manifest.openSkill', 'Open the skill')}
               </Button>
             </LocalizedLink>
           </Alert>
@@ -119,7 +121,7 @@ export default function McpDetailPage({ apiHost }: { apiHost: string }) {
         <>
           <Section spacing="md">
             <Heading level={2} size="2xl" className="mb-4">
-              {t('mcp.connectTitle', 'Connect')}
+              {t('manifest.connectTitle', 'Connect')}
             </Heading>
             <ConnectDocs
               connect={connect}
@@ -132,17 +134,17 @@ export default function McpDetailPage({ apiHost }: { apiHost: string }) {
 
           <Section spacing="md">
             <Heading level={2} size="2xl" className="mb-4">
-              {t('mcp.toolsTitle', 'Tools')}
+              {t('manifest.toolsTitle', 'Tools')}
             </Heading>
             <ToolsTable tools={tools} />
           </Section>
 
           <Section spacing="md">
             <Heading level={2} size="xl" className="mb-3">
-              {t('mcp.sitesTitle', 'Sites using this API')}
+              {t('manifest.sitesTitle', 'Sites using this API')}
             </Heading>
             {sites.items.length === 0 ? (
-              <Text color="muted">{t('mcp.noSites', 'None recorded yet.')}</Text>
+              <Text color="muted">{t('manifest.noSites', 'None recorded yet.')}</Text>
             ) : (
               <ul className="space-y-1">
                 {sites.items.map(site => (
@@ -158,11 +160,15 @@ export default function McpDetailPage({ apiHost }: { apiHost: string }) {
               </ul>
             )}
             <Text size="xs" color="muted" className="mt-6">
-              {t('mcp.source', 'Generated {{when}} from {{bundle}} by raidr-crawler {{version}}.', {
-                when: new Date(manifest.generatedAt).toLocaleDateString(),
-                bundle: manifest.source.bundleName,
-                version: manifest.source.crawlerVersion,
-              })}
+              {t(
+                'manifest.source',
+                'Generated {{when}} from {{bundle}} by raidr-crawler {{version}}.',
+                {
+                  when: new Date(manifest.generatedAt).toLocaleDateString(),
+                  bundle: manifest.source.bundleName,
+                  version: manifest.source.crawlerVersion,
+                }
+              )}
             </Text>
           </Section>
         </>

@@ -6,7 +6,7 @@ import type { RouteServerGroup } from '@sudobility/raidr_types';
 import { EmptyState, ErrorState, Loading, Section } from '@sudobility/raidr_ui';
 import { useApi } from '@sudobility/building_blocks/firebase';
 
-/** `/:lang/route`: describe a task, get the ranked MCP servers/tools for it. */
+/** `/:lang/route`: describe a task, get the ranked API manifests/tools for it. */
 export default function RoutePage() {
   const { t } = useTranslation();
   const api = useApi();
@@ -27,7 +27,7 @@ export default function RoutePage() {
       <Text color="muted" className="mb-6">
         {t(
           'route.subtitle',
-          'Describe what you want to do; raidr picks the MCP servers and tools.'
+          'Describe what you want to do; raidr picks the API manifests and tools.'
         )}
       </Text>
       <form onSubmit={submit} className="flex gap-2 mb-6">

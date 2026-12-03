@@ -27,9 +27,9 @@ import { useDocumentLanguage } from './hooks/useDocumentLanguage';
 import { links, skillSlugFor } from './config/links';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
-const McpListPage = lazy(() => import('./pages/McpListPage'));
+const ManifestListPage = lazy(() => import('./pages/ManifestListPage'));
 const RoutePage = lazy(() => import('./pages/RoutePage'));
-const McpDetailPage = lazy(() => import('./pages/McpDetailPage'));
+const ManifestDetailPage = lazy(() => import('./pages/ManifestDetailPage'));
 const SkillListPage = lazy(() => import('./pages/SkillListPage'));
 const SkillDetailPage = lazy(() => import('./pages/SkillDetailPage'));
 const SiteListPage = lazy(() => import('./pages/SiteListPage'));
@@ -52,11 +52,11 @@ function DocumentLanguageSync({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
-/** `/mcps` is the browser; `/mcps?domain={apiHost}` the inspector. */
-function McpsRoute() {
+/** `/manifests` is the browser; `/manifests?domain={apiHost}` the inspector. */
+function ManifestsRoute() {
   const [params] = useSearchParams();
   const domain = params.get('domain');
-  return domain ? <McpDetailPage apiHost={domain} /> : <McpListPage />;
+  return domain ? <ManifestDetailPage apiHost={domain} /> : <ManifestListPage />;
 }
 
 /** `/skills` is the browser; `/skills?skill={slug}` the inspector. */
@@ -66,10 +66,10 @@ function SkillsRoute() {
   return slug ? <SkillDetailPage slug={slug} /> : <SkillListPage />;
 }
 
-/** Old `/mcps/:apiHost` links. */
+/** Old `/manifests/:apiHost` links. */
 function LegacyMcpRedirect() {
   const { lang = 'en', apiHost = '' } = useParams();
-  return <Navigate to={`/${lang}${links.mcp(apiHost)}`} replace />;
+  return <Navigate to={`/${lang}${links.manifest(apiHost)}`} replace />;
 }
 
 /** Old `/skills/:apiHost` links: the slug is derived from the host. */
@@ -134,8 +134,8 @@ function AppRoutes() {
                 <Route path="api" element={<ApiPage />} />
                 <Route path="endpoint" element={<EndpointPage />} />
                 <Route path="route" element={<RoutePage />} />
-                <Route path="mcps" element={<McpsRoute />} />
-                <Route path="mcps/:apiHost" element={<LegacyMcpRedirect />} />
+                <Route path="manifests" element={<ManifestsRoute />} />
+                <Route path="apiManifests/:apiHost" element={<LegacyMcpRedirect />} />
                 <Route path="skills" element={<SkillsRoute />} />
                 <Route path="skills/:apiHost" element={<LegacySkillRedirect />} />
                 <Route path="sites" element={<SiteListPage />} />

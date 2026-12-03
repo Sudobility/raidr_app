@@ -40,7 +40,12 @@ export function useTopBarConfig(): TopBarConfig {
         href: '/route',
       },
       { id: 'domains', label: t('nav.domains', 'Domains'), icon: GlobeAltIcon, href: '/domains' },
-      { id: 'mcps', label: t('nav.mcps', 'MCP servers'), icon: CubeIcon, href: '/mcps' },
+      {
+        id: 'apiManifests',
+        label: t('nav.manifests', 'API manifests'),
+        icon: CubeIcon,
+        href: '/manifests',
+      },
       { id: 'skills', label: t('nav.skills', 'Skills'), icon: DocumentTextIcon, href: '/skills' },
     ],
     [t]

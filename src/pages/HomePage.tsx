@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Button, Card, Heading, Text } from '@sudobility/components';
-import { useRaidrMcps, useRaidrSites, useRaidrSkills } from '@sudobility/raidr_client';
+import { useRaidrManifests, useRaidrSites, useRaidrSkills } from '@sudobility/raidr_client';
 import { LocalizedLink } from '@/components/layout/LocalizedLink';
 import { CopyBlock, Section } from '@sudobility/raidr_ui';
 import { useApi } from '@sudobility/building_blocks/firebase';
@@ -35,7 +35,7 @@ function Stat({
 export default function HomePage() {
   const { t } = useTranslation();
   const { networkClient, baseUrl } = useApi();
-  const mcps = useRaidrMcps(networkClient, baseUrl, { limit: 1 });
+  const apiManifests = useRaidrManifests(networkClient, baseUrl, { limit: 1 });
   const skills = useRaidrSkills(networkClient, baseUrl, { limit: 1 });
   const sites = useRaidrSites(networkClient, baseUrl, { limit: 1 });
 
@@ -43,17 +43,17 @@ export default function HomePage() {
     <>
       <Section spacing="xl">
         <Heading level={1} size="4xl" className="mb-4">
-          {t('home.title', 'MCP servers for any website')}
+          {t('home.title', 'API manifests for any website')}
         </Heading>
         <Text size="lg" color="muted" className="max-w-2xl">
           {t(
             'home.subtitle',
-            'raidr crawls a site, reads the JavaScript it ships, and turns the APIs it calls into a hosted MCP server plus an agent skill that explains how to get a token. Bring your own login; the tools do the rest.'
+            'raidr crawls a site, reads the JavaScript it ships, and turns the APIs it calls into a hosted UTCP endpoint plus an agent skill that explains how to get a token. Bring your own login; the tools do the rest.'
           )}
         </Text>
         <div className="flex flex-wrap gap-3 mt-6">
-          <LocalizedLink to="/mcps">
-            <Button size="lg">{t('home.browseMcps', 'Browse MCP servers')}</Button>
+          <LocalizedLink to="/manifests">
+            <Button size="lg">{t('home.browseManifests', 'Browse API manifests')}</Button>
           </LocalizedLink>
           <LocalizedLink to="/skills">
             <Button size="lg" variant="outline">
@@ -65,9 +65,9 @@ export default function HomePage() {
       <Section spacing="md">
         <div className="grid gap-4 sm:grid-cols-3 [&>*]:min-w-0">
           <Stat
-            label={t('nav.mcps', 'MCP servers')}
-            value={mcps.data?.pagination.totalCount}
-            to="/mcps"
+            label={t('nav.manifests', 'API manifests')}
+            value={apiManifests.data?.pagination.totalCount}
+            to="/manifests"
           />
           <Stat
             label={t('nav.skills', 'Skills')}
@@ -101,12 +101,12 @@ export default function HomePage() {
           <li>
             {t(
               'home.how3',
-              'Add the endpoint to your MCP client with the token in the X-Raidr-Token header.'
+              'Add the endpoint to your UTCP client with the token in the X-Raidr-Token header.'
             )}
           </li>
         </ol>
         <CopyBlock
-          code={`claude mcp add --transport http <name> ${CONSTANTS.API_URL}/mcp/<api-host> --header "X-Raidr-Token: <token>"`}
+          code={`GET ${CONSTANTS.API_URL}/apis/<api-host>/utcp\nAuthorization: Bearer <raidr API key>\nX-Raidr-Token: <token>`}
           title={t('home.example', 'Example')}
         />
       </Section>

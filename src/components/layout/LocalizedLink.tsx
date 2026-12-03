@@ -6,8 +6,8 @@ import { isLanguageSupported } from '@/i18n';
 type LocalizedLinkProps = Omit<SharedLocalizedLinkProps, 'isLanguageSupported' | 'defaultLanguage'>;
 
 /**
- * Router link that prefixes the current language: `to="/mcps"` renders
- * `/<lang>/mcps`. Use it for every internal link.
+ * Router link that prefixes the current language: `to="/manifests"` renders
+ * `/<lang>/manifests`. Use it for every internal link.
  *
  * The prefix is added here because the shared component tests
  * `to.startsWith('/en')` as a plain string, so `/endpoint?…` was taken

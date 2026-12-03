@@ -5,7 +5,7 @@
  *   /domains                      site browser
  *   /api?domain={apiHost}         API inspector (endpoint list + flow map)
  *   /endpoint?endpoint={ref}      endpoint playground (`METHOD https://host/path`)
- *   /mcps, /mcps?domain={apiHost} MCP browser / inspector
+ *   /manifests, /manifests?domain={apiHost} API manifest browser / inspector
  *   /skills, /skills?skill={slug} skill browser / inspector
  */
 export const links = {
@@ -13,8 +13,8 @@ export const links = {
   api: (apiHost: string) => `/api?domain=${encodeURIComponent(apiHost)}`,
   endpoint: (ref: string) => `/endpoint?endpoint=${encodeURIComponent(ref)}`,
   route: () => '/route',
-  mcps: () => '/mcps',
-  mcp: (apiHost: string) => `/mcps?domain=${encodeURIComponent(apiHost)}`,
+  manifests: () => '/manifests',
+  manifest: (apiHost: string) => `/manifests?domain=${encodeURIComponent(apiHost)}`,
   skills: () => '/skills',
   skill: (slug: string) => `/skills?skill=${encodeURIComponent(slug)}`,
 };

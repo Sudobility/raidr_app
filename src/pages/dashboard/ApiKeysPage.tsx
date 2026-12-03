@@ -1,8 +1,8 @@
 /**
  * @fileoverview The current organization's API keys ("raidr_...").
  *
- * A key authenticates as the organization and unlocks full MCP manifests and
- * the hosted MCP server; skills read it from ~/.raidr/config.json. The page
+ * A key authenticates as the organization and unlocks full API manifests and
+ * the hosted UTCP endpoint; skills read it from ~/.raidr/config.json. The page
  * body comes from @sudobility/entity_pages, which shows a new key once and
  * limits write controls to owners and managers.
  */
@@ -23,7 +23,7 @@ export default function ApiKeysPage() {
       <Text color="muted">
         {t(
           'dashboard.apiKeysIntro',
-          'Use an API key to connect MCP clients to raidr, or paste it when a raidr skill asks for it. Keys belong to the organization, not to you, and are shown only once.'
+          'Use an API key to connect UTCP clients to raidr, or paste it when a raidr skill asks for it. Keys belong to the organization, not to you, and are shown only once.'
         )}
       </Text>
       <ApiKeysPageComponent client={client} entity={currentEntity} />
