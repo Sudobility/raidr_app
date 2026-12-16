@@ -97,10 +97,12 @@ Still to do:
 - Confirmed on prod after the 2026-12-16 deploy: Kyiv is now served by its
   own agency (area worked out from the feed's stops).
 - Pending deploy: zero-edge area rule (§2).
-- Not yet investigated: a Germany-wide feed (`gtfs.de`, DELFI) is listed for
+- Catalog investigation: feed 1090 (Public Transport Germany) has a published rectangle spanning 39.08–69.58°N, 0.34–67.73°E, covering all three cities on paper. Stockholm feed 1320 is deprecated and current national feeds 2661/2939 require a key. Coverage remains open.
+- Original symptom: a Germany-wide feed (`gtfs.de`, DELFI) is listed for
   Kyiv, Lviv and Stockholm; Stockholm has no local agency; Almaty returns no
   agency at all.
 - No feed in the Mobility Database for Tokyo (needs ODPT key) or Seoul.
+- **Nearby service verification (local fix, 2026-12-16).** Production returned 200 Lithuanian routes in Stockholm from feed 2991 with zero stops within 10 km. Feed 3483 also had zero stops within 10 km of Lviv, but really serves Stockholm Cityterminalen (892 m). VD-Express has a boarding stop within 10 km of Lviv. The `/transit/nearby` route now checks for a boarding stop in the existing 10 km service radius before returning a feed. Displayed nearest stops retain their 1.5 km radius. The regression failed before the fix, then the full raidr_api suite passed (137 tests) and typecheck passed. Production still needs this change. The fast `/transit/agencies` catalog lookup still uses rectangles; production also still lists Idaho feed 2282 in Mexico City.
 - 19 failing transit scenarios are being rerun against the deploy; no result
   yet.
 
@@ -112,15 +114,21 @@ Still to do:
 - Right after the raidr_api deploy, prod `/route` took 20–50 s per call (past
   the harness's 20 s limit) for a few minutes; it is back to ~0.3 s.
 - 186 such scenarios are listed in `loop-10000/infra.ids` and are being rerun.
-- Worth adding to the harness: retry `/intent` and `/route` once on an engine
-  exit or timeout, so an outage is not scored as a product failure.
+- **Local fix, 2026-12-16.** The agent API now returns HTTP 504 when its upstream call throws TimeoutError. Previously this was a generic HTTP 500. Its route test passed; all 241 agent API tests and its typecheck passed. The E2E runner already retried 5xx errors. It now retries a reported engine exit or upstream timeout once, records persistent outages separately, and skips retries for exhausted quota. Suite scoring and baseline updates exclude identified outages. Isolated end-to-end replays verified retry counts for a persistent engine exit, upstream timeout, exhausted quota, recovered engine call, generic 500 and invalid request mentioning a timeout. The suite kept outage baselines and still detected product regressions. New loop batches mark exit 3 as INFRA and automatically recheck transient outages once after the batch. Repeated outages stay eligible for a later resume. Confirmed quota failures and genuine empty answers skip the batch-end retry. Tested four driver outcomes offline. An already-started driver retains its loaded code.
+
+### Required form fields
+
+- **Local library fix (2026-12-16).** The E2E transcripts often report a required field with no default. Reproduced one cause in `raidr_agent_lib`: if the first site supplied a field without a default, merging dropped the default supplied by a later site of the same field type. The merged form now retains the first compatible default, including zero and false. Two regression checks failed before the change. Afterwards all 205 library tests and its typecheck passed. This does not supply information absent from every site. Live impact awaits the updated library in the agent API.
 
 ## 7. Scenario artefacts (fix the scenarios, not the agent)
+
+- **Native-language harness fix (2026-12-16).** Running a mixed-language file by category or through `e2e:suite` previously sent English to the API for native requests. Direct and suite runs now use each fixture’s language. The suite filters prelocalized cases by language and retains translation-table behavior for untagged cases. Replays verified the request text, intent locale, route language, report language and job counts for default, explicit Japanese, and all-language execution. Empty selections now exit 2 before authentication, including mistyped exact IDs. The main loop’s exact-ID runs already used native language. The app verification passed (296 tests, including five harness regressions). A second live suite invocation was blocked during Firebase token refresh by sandbox DNS; the eight earlier live reports remain available.
 
 - **Budgets not converted** when localised: "under 30" in baht or pesos,
   "under 1000 yen", "under 100 tenge/hryvnia/dong" — no product exists at that
   price (tech-02.ja, sports-11.ru/uk/vi, pet_care-13.th and others).
-- **Budget fixture correction (local, 2026-12-16).** Updated eight localized requests across tech-02 (JA/SV), sports-11 (VI/UK/RU-KZ) and pet_care-13 (TH/ZH-TW/ZH-SG) with explicit, rounded local-currency budgets. The RU/UK filled translations match their source. Regenerated all 9,880 scenarios with zero missing translations or validation errors. Live retests pending. Other budget cases still need review.
+- **Budget fixture correction (local, 2026-12-16).** Updated eight localized requests across tech-02 (JA/SV), sports-11 (VI/UK/RU-KZ) and pet_care-13 (TH/ZH-TW/ZH-SG) with explicit, rounded local-currency budgets. The RU/UK filled translations match their source. Regenerated all 9,880 scenarios with zero missing translations or validation errors. Live retests on :8071 returned results in six of eight cases: Tokyo 60, Stockholm 65, Ho Chi Minh City 30, Taipei 29, Singapore 34, Bangkok 57. Kyiv and Almaty returned zero after correction. In Kyiv, prom.ua exposed no product search, the tool shop returned no shoes and the sneaker site returned 403. Almaty routed to an apparel category API and unrelated tools with no local shoe results. Counts do not establish price compliance. Reports: `loop-10000/budget-retest/`. Other budget cases still need review.
+- **Further budget fixtures (2026-12-16).** Corrected the remaining 15 explicitly monetary “under” requests shared by the Almaty, Kyiv and Ho Chi Minh City locales (45 scenarios). Used rounded fixture budgets consistent with sports-11, preserving billing periods and all geographic inputs. Updated the translation brief. A full rebuild had zero errors; comparing every generated record confirmed that exactly those 45 request texts changed. These 45 have fixture verification only; live product outcomes remain open.
 - **Missing inputs**: "track a parcel with the tracking number" gives no
   number; "check my tax refund status" needs a signed-in account
   (shipping-02.de/es/fr, taxes-10.de/es/fr).
@@ -129,6 +137,9 @@ Still to do:
   lists none (concerts-05/10/11/12).
 
 ## 8. Watching
+
+- **Overnight retesting.** A local watcher checks the four working trees for source changes, reruns their regression suites and refreshes `loop-10000/overnight/status.json` until 07:00 Pacific on December 16. It reads results from the running authenticated batches. The report distinguishes stale prompt texts from genuinely retested budget fixtures. The 45 fixture IDs are in `loop-10000/budget-fixture-retest.ids`: 15 had prior results at the time of the fix and 30 were awaiting their first run.
+- **App test isolation fix.** The first full serial run failed after the PasswordsSection Jest environment had been torn down: renderers from previous tests remained subscribed to its store. Tests now unmount those renderers inside React `act` after each case. The four screen tests passed on the focused rerun. The overnight watcher detected the change and reran all 296 app tests successfully at 23:12 Pacific. All four regression suites were green at that checkpoint.
 
 - sports-13.it: the intent step labels an Italian table-tennis rankings
   question as recipes, twice running. Single case; change the prompt if more
