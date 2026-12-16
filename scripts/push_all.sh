@@ -38,6 +38,7 @@ PROJECTS=(
     "../raidr_api:0"
     "../raidr_client:0"
     "../raidr_utcp_api:0"
+    "../raidr_indexer:0"
     "../raidr_agent_api:0"
     "../raidr_agent_client:60"
     "../raidr_lib:0"
