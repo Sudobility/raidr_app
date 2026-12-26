@@ -24,7 +24,7 @@ Layer position: `raidr_types → raidr_client → raidr_lib → raidr_app` (this
 | `bun run verify` | typecheck → lint → test:unit → build | the gate; exit 0 |
 | `bun run typecheck` | `tsc -b` (app + node configs, incl. tests) | |
 | `bun run lint` | `eslint .` (ignores `dist`) | |
-| `bun run test:unit` | Vitest once, happy-dom, `src/test/setup.ts` | 3 files / 5 tests |
+| `bun run test:unit` | Vitest once, happy-dom, `src/test/setup.ts` | 4 files / 6 tests |
 | `bun run build` | `tsc -b && vite build` → `dist/` | |
 | `bun run format[:check]` | Prettier over `src/**` | **not** in `verify`; run it yourself |
 | `bun run generate` | SEO assets + Playwright prerender | deploy-time only, not for dev |
@@ -46,7 +46,8 @@ at `https://npm.pkg.github.com`); `bun install` needs a read token in your globa
   the Analytics page tracker, Firebase Auth, the API context and
   `CurrentEntityProvider`. Props: `apiUrl={CONSTANTS.API_URL}`,
   `AuthProviderWrapper={AuthProvider}`, `storageKeyPrefix="raidr"`. No subscription
-  provider yet (pricing later). All routes live under `/:lang`.
+  provider yet (pricing later). All routes live under `/:lang`, except the MCP
+  approval page at `/oauth/authorize` (below).
 - **Auth** `src/context/AuthContext.tsx` wraps `@sudobility/auth_lib/auth-js`
   (`createFirebaseAuthContext` + `useFirebaseAuthJs`); exports `AuthProvider`,
   `useAuth`, `useIsLoggedIn`. Google sign-in uses Firebase `signInWithPopup`.
@@ -59,6 +60,17 @@ at `https://npm.pkg.github.com`); `bun install` needs a read token in your globa
 - **Layout**: `ScreenContainer` → building_blocks `AppPageLayout` (base top bar +
   footer); each page wraps content in `Section` (max-w-7xl, padded). `SignInProvider`
   (in `ScreenContainerLayout`) mounts the one in-flow sign-in modal.
+
+- **MCP sign-in** (`@sudobility/mcp_pages`): raidr_api serves its own MCP
+  server and sends the browser to the fixed URL `/oauth/authorize?request_id=…`
+  to approve a connection. `src/pages/OAuthAuthorizePage.tsx` renders
+  `McpAuthorizePage` there, outside `/:lang` (a language redirect would drop the
+  query) and so outside `ScreenContainerLayout`: it mounts its own
+  `SignInProvider`, and the modal signs the visitor in over the page. It must
+  keep rendering signed out. `functions/_middleware.js` and `public/_redirects`
+  do not redirect that path; keep it that way. `McpConnectPage` (plugin
+  download + MCP URL) sits under the keys on the dashboard's API keys page.
+  The package's classes are in Tailwind's `content`.
 
 ### File map (non-obvious bits)
 

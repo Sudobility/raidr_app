@@ -7,7 +7,8 @@
  * a network client that adds the signed-in user's token), and
  * CurrentEntityProvider for the selected organization. There is no
  * subscription provider yet (pricing comes later). Every page lives under
- * `/:lang`; the dashboard requires sign-in (asked in place, not by redirect).
+ * `/:lang`, except the MCP approval page at `/oauth/authorize`; the dashboard
+ * requires sign-in (asked in place, not by redirect).
  */
 import { lazy, Suspense, type ReactNode } from 'react';
 import { Navigate, Outlet, Route, Routes, useParams, useSearchParams } from 'react-router-dom';
@@ -45,6 +46,7 @@ const ApiKeysPage = lazy(() => import('./pages/dashboard/ApiKeysPage'));
 const WorkspacesPage = lazy(() => import('./pages/dashboard/WorkspacesPage'));
 const MembersPage = lazy(() => import('./pages/dashboard/MembersPage'));
 const InvitationsPage = lazy(() => import('./pages/dashboard/InvitationsPage'));
+const OAuthAuthorizePage = lazy(() => import('./pages/OAuthAuthorizePage'));
 
 /** Keeps `<html lang/dir>` in step with the active language. */
 function DocumentLanguageSync({ children }: { children: ReactNode }) {
@@ -118,6 +120,9 @@ function AppRoutes() {
               path="/"
               element={<LanguageRedirect isLanguageSupported={isLanguageSupported} />}
             />
+            {/* MCP sign-in approval. raidr_api redirects to this fixed URL, so
+                it is not language-prefixed (see OAuthAuthorizePage). */}
+            <Route path="/oauth/authorize" element={<OAuthAuthorizePage />} />
             <Route
               path="/:lang"
               element={
