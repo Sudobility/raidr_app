@@ -15,6 +15,7 @@ export default {
     './node_modules/@sudobility/entity-components/**/*.{js,jsx,ts,tsx}',
     './node_modules/@sudobility/entity_pages/**/*.{js,jsx,ts,tsx}',
     './node_modules/@sudobility/mcp_pages/dist/**/*.js',
+    './node_modules/@sudobility/raidr_ui/dist/**/*.js',
   ],
   darkMode: 'class',
   theme: {

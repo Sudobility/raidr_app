@@ -85,9 +85,13 @@ src/
 │   ├── auth/      SignInProvider + signInContext (useSignInModal), AuthAction
 │   ├── layout/    ScreenContainer, Section, ErrorBoundary, LocalizedLink (local wrapper!),
 │   │              ProtectedRoute (prompt+modal in place, no redirect), EntityRedirect
-│   ├── api/       MethodBadge, AuthBadge, ParamField, CredentialPanel, TokenGuide,
-│   │              ResponseView, SchemaTree, FlowMap + FlowGroupNode (@xyflow/react)
-│   ├── SignInPrompt, ConnectDocs, ToolsTable, CopyBlock, Markdown, SearchPagination, PageState
+│   └── PageState.test.tsx   (the page states themselves, and every other presentational
+│                  component — badges, ParamField, CredentialPanel, TokenGuide, ResponseView,
+│                  SchemaTree, FlowMap, SignInPrompt, ConnectDocs, ToolsTable, CopyBlock, Markdown,
+│                  SearchBar/Pagination, Section — come from `@sudobility/raidr_ui`)
+├── config/raidrUi.tsx   `RaidrUiHost`: the ONE place the app plugs into raidr_ui (i18n → its texts,
+│                  heroicons, language-prefixed href, localized navigate, info-service toasts);
+│                  mounted in App.tsx around the routes. A new raidr_ui text needs its key in `KEYS`.
 ├── pages/         one lazy default export per route (+ dashboard/ via entity_pages)
 ├── seoHead.ts     SEOHeadConfig for @sudobility/seo_lib
 public/locales/en/{app,auth}.json   ALL UI text (app = pages, auth = sign-in)
@@ -143,13 +147,20 @@ scripts/push_all.sh  raidr-family release driver — never run unasked
 - Auth hooks (`useAuth`, building_blocks `useApi`) throw outside the provider tree — don't call them
   from anything rendered by a pre-auth config notice.
 - `ErrorBoundary` is a class; it calls `i18n.t` directly (no hooks).
-- **FlowMap** (`components/api/`) draws raidr_lib's dagre-laid-out graph as-is. Custom node types are
-  `tile` and `endpointGroup` — **never name a type `group`** (React Flow reserves it) and don't revert
-  to default nodes (their stylesheet pins 150px). Tile colors: this API = card color, other-domain
-  endpoints = amber, log-in step = emerald, groups = sky. `+N more` toggles `ApiPage.expandedGroups`
-  (re-runs layout). Minimap only above 1100px, hidden on phones.
+- **FlowMap** (`@sudobility/raidr_ui`; takes `apiPath` / `endpointPath` and navigates through
+  `RaidrUiHost`) draws raidr_lib's dagre-laid-out graph as-is, on the shared `GraphSurface` of
+  `@sudobility/ui` (drag to pan; wheel, two-finger pinch or double click to zoom; zoom/fit buttons; a minimap
+  when the drawing is wider than 1100px, hidden below `sm`; `@xyflow/react` is no longer a
+  dependency). Tile colors: theme tokens — this API = card, other-domain
+  endpoints = warning, log-in step = success, groups = info. `+N more` toggles `ApiPage.expandedGroups`
+  (re-runs layout). The zoom buttons' and the minimap's names are the
+  library's English until `flow.zoomIn` / `zoomOut` / `fitView` / `minimap` get keys in `KEYS`.
 - Playground sign-in: with the [raidr extension](https://github.com/johnqh/raidr_extension) the site's
   token is captured automatically; without it the popup is cross-origin and the user copies the token
   by hand (`TokenGuide`). New deploy domains must be added to the extension's `BRIDGE_MATCHES`.
   Credentials (site token + app key) stay in `localStorage` per API host (unless Remember is off) and
   leave the browser only inside the execute request.
+- raidr_ui is built on `@sudobility/ui` (one source for web and React Native). Tailwind scans
+  `node_modules/@sudobility/raidr_ui/dist` (tailwind.config.js) — without it the library's classes
+  are missing from the CSS. Without `RaidrUiHost` above them its
+  components show the library's English and their links go nowhere.

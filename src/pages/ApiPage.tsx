@@ -6,7 +6,6 @@ import { useApiInspector } from '@sudobility/raidr_lib';
 import { useApi } from '@sudobility/building_blocks/firebase';
 import { useAuth } from '@/context/AuthContext';
 import { LocalizedLink } from '@/components/layout/LocalizedLink';
-import { useLocalizedNavigate } from '@/hooks/useLocalizedNavigate';
 import { useSignInModal } from '@/components/auth/signInContext';
 import {
   AuthBadge,
@@ -26,7 +25,6 @@ export default function ApiPage() {
   const [params] = useSearchParams();
   const apiHost = params.get('domain') ?? '';
   const api = useApi();
-  const { navigate } = useLocalizedNavigate();
   const { openSignIn } = useSignInModal();
   const { user, isLoading: authLoading } = useAuth();
   // Group tiles on the flow map that list every member.
@@ -124,8 +122,8 @@ export default function ApiPage() {
             <FlowMap
               graph={inspector.flow}
               onToggleGroup={toggleGroup}
-              onOpenApi={host => navigate(links.api(host))}
-              onOpenEndpoint={ref => navigate(links.endpoint(ref))}
+              apiPath={links.api}
+              endpointPath={links.endpoint}
             />
           </Section>
           <Section spacing="md">

@@ -26,6 +26,7 @@ import { ErrorBoundary } from './components/layout/ErrorBoundary';
 import { Loading } from '@sudobility/raidr_ui';
 import { useDocumentLanguage } from './hooks/useDocumentLanguage';
 import { links, skillSlugFor } from './config/links';
+import { RaidrUiHost } from './config/raidrUi';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
 const ManifestListPage = lazy(() => import('./pages/ManifestListPage'));
@@ -195,7 +196,9 @@ export default function App() {
     >
       <SEOHeadProvider config={seoHeadConfig}>
         <SEOHead title={seoHeadConfig.appName} description={seoHeadConfig.appName} />
-        <AppRoutes />
+        <RaidrUiHost>
+          <AppRoutes />
+        </RaidrUiHost>
       </SEOHeadProvider>
     </SudobilityAppWithFirebaseAuthAndEntities>
   );

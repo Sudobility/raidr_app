@@ -20,8 +20,8 @@ export default defineConfig({
     environment: 'happy-dom',
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
-    // Route raidr_ui through Vite so its side-effect CSS import (@xyflow) is
-    // handled instead of hitting Node's loader as an external node_modules file.
+    // Route raidr_ui through Vite, so it resolves the app's copies of its
+    // peers instead of loading as an external node_modules file.
     server: { deps: { inline: ['@sudobility/raidr_ui'] } },
   },
   resolve: {
@@ -43,7 +43,6 @@ export default defineConfig({
       '@sudobility/raidr_client',
       '@sudobility/raidr_lib',
       '@sudobility/raidr_ui',
-      '@xyflow/react',
     ],
     alias: {
       '@': path.resolve(__dirname, './src'),

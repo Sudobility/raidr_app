@@ -4,7 +4,6 @@ import { Alert, Badge, Button, Heading, Text } from '@sudobility/components';
 import { useManifest, useSiteCatalog } from '@sudobility/raidr_lib';
 import { useCurrentEntityOptional } from '@sudobility/entity_client';
 import { LocalizedLink } from '@/components/layout/LocalizedLink';
-import { useLocalizedNavigate } from '@/hooks/useLocalizedNavigate';
 import { useSignInModal } from '@/components/auth/signInContext';
 import {
   ConnectDocs,
@@ -27,7 +26,6 @@ import { links } from '@/config/links';
 export default function ManifestDetailPage({ apiHost }: { apiHost: string }) {
   const { t } = useTranslation();
   const { networkClient, baseUrl } = useApi();
-  const { navigate } = useLocalizedNavigate();
   const { openSignIn } = useSignInModal();
   const { user, isLoading: authLoading } = useAuth();
   const entitySlug = useCurrentEntityOptional()?.currentEntitySlug;
@@ -128,7 +126,7 @@ export default function ManifestDetailPage({ apiHost }: { apiHost: string }) {
               needsSiteToken={manifest.auth.style !== 'none'}
               onApiKeyChange={setApiKey}
               onSiteTokenChange={setSiteToken}
-              onOpenApiKeys={() => navigate(apiKeysPath)}
+              apiKeysPath={apiKeysPath}
             />
           </Section>
 
