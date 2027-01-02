@@ -1,7 +1,7 @@
 {
   "name": "raidr_app",
   "private": true,
-  "version": "0.1.74",
+  "version": "0.1.75",
   "description": "Browse raidr MCP servers and agent skills, with connection and install docs",
   "license": "BUSL-1.1",
   "author": "Sudobility Inc.",
@@ -29,21 +29,21 @@
   "dependencies": {
     "@heroicons/react": "~2.2.0",
     "@sudobility/auth_lib": ">=0.0.136",
-    "@sudobility/building_blocks": ">=0.0.407",
-    "@sudobility/components": "^5.3.90",
+    "@sudobility/building_blocks": ">=0.0.408",
+    "@sudobility/components": "^5.3.92",
     "@sudobility/design": "^1.1.74",
     "@sudobility/di": "^1.5.92",
-    "@sudobility/di_web": "^0.1.300",
+    "@sudobility/di_web": "^0.1.301",
     "@sudobility/entity_client": ">=0.0.65",
-    "@sudobility/entity_pages": "^0.1.8",
-    "@sudobility/mcp_pages": "^0.4.8",
+    "@sudobility/entity_pages": "^0.1.10",
+    "@sudobility/mcp_pages": "^0.4.9",
     "@sudobility/raidr_client": "^0.1.37",
     "@sudobility/raidr_lib": "^0.1.49",
     "@sudobility/raidr_types": "^0.1.36",
-    "@sudobility/raidr_ui": ">=0.0.21",
-    "@sudobility/seo_lib": ">=0.0.53",
+    "@sudobility/raidr_ui": ">=0.0.22",
+    "@sudobility/seo_lib": ">=0.0.55",
     "@sudobility/types": "^1.11.3",
-    "@sudobility/ui": ">=0.0.13",
+    "@sudobility/ui": ">=0.0.15",
     "@tanstack/react-query": "~5.104.5",
     "class-variance-authority": "~0.7.1",
     "clsx": "~2.1.1",
@@ -90,6 +90,6 @@
     "url": "https://github.com/Sudobility/raidr_app.git"
   },
   "peerDependencies": {
-    "@sudobility/components": "^5.3.90"
+    "@sudobility/components": "^5.3.92"
   }
 }
